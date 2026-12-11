@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>CS 1.6 & Klasik Aksiyon Oyunları</title>
+  <link rel="stylesheet" href="https://js-dos.com">
+  <script src="https://js-dos.com"></script>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background-color: #141414; color: white; text-align: center; }
+    header { background-color: #1f1f1f; padding: 20px; border-bottom: 2px solid #ff9800; }
+    h1 { margin: 0; color: #ff9800; }
+    .bolum { max-width: 850px; margin: 30px auto; padding: 20px; background: #1f1f1f; border-radius: 10px; }
+    .buton { display: inline-block; padding: 12px 24px; background: #ff9800; color: black; font-weight: bold; text-decoration: none; border-radius: 5px; margin: 10px; }
+    #dos { width: 100%; height: 500px; background: black; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Oyun Dünyam</h1>
+    <p>Counter-Strike 1.6 İçerikleri ve Tarayıcıda Klasik Oyunlar</p>
+  </header>
+
+  <!-- BÖLÜM B: CS 1.6 ALANI -->
+  <div class="bolum">
+    <h2>Counter-Strike 1.6 Bölümü</h2>
+    <p>Efsanevi CS 1.6 için özel haritalar, FPS artıran CFG ayarları ve rehberler burada!</p>
+    <a href="#" class="buton">CS 1.6 Pro CFG İndir</a>
+    <a href="#" class="buton">Dust2 Özel Harita İndir</a>
+  </div>
+
+  <!-- BÖLÜM A: TARAYICIDA OYNANAN OYUN ALANI -->
+  <div class="bolum">
+    <h2>Tarayıcıda Direkt Oyna (Klasik 3D Aksiyon)</h2>
+    <p>İndirmeden doğrudan tarayıcı üzerinden klasik aksiyon oyununu oyna:</p>
+    <div id="dos"></div>
+  </div>
+
+  <script>
+    Dos(document.getElementById("dos"), {
+      url: "oyun.jsdos"
+    });
+  </script>
+
+</body>
+</html>
