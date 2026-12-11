@@ -1,46 +1,109 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <title>CS 1.6 & Klasik Aksiyon Oyunları</title>
-  <link rel="stylesheet" href="https://js-dos.com">
-  <script src="https://js-dos.com"></script>
-  <style>
-    body { margin: 0; font-family: Arial, sans-serif; background-color: #141414; color: white; text-align: center; }
-    header { background-color: #1f1f1f; padding: 20px; border-bottom: 2px solid #ff9800; }
-    h1 { margin: 0; color: #ff9800; }
-    .bolum { max-width: 850px; margin: 30px auto; padding: 20px; background: #1f1f1f; border-radius: 10px; }
-    .buton { display: inline-block; padding: 12px 24px; background: #ff9800; color: black; font-weight: bold; text-decoration: none; border-radius: 5px; margin: 10px; }
-    #dos { width: 100%; height: 500px; background: black; margin-top: 15px; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Çınar - Retro DOS & CS 1.6 Oyun Platformu</title>
+    <link rel="stylesheet" href="https://js-dos.com">
+    <script src="https://js-dos.com"></script>
+    <style>
+        body {
+            background-color: #121212;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 { color: #00ff88; margin-bottom: 5px; }
+        p { color: #cccccc; max-width: 700px; margin: 0 auto 25px auto; }
+        .buton-alani {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        button, .ozel-buton {
+            background-color: #252525;
+            color: #ffffff;
+            border: 2px solid #00ff88;
+            padding: 12px 22px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        button:hover, .ozel-buton:hover {
+            background-color: #00ff88;
+            color: #121212;
+        }
+        .horror-btn {
+            border-color: #ff3b3b;
+            color: #ff6b6b;
+        }
+        .horror-btn:hover {
+            background-color: #ff3b3b;
+            color: #ffffff;
+        }
+        #dos-ekran {
+            width: 100%;
+            max-width: 900px;
+            height: 550px;
+            margin: 0 auto;
+            background-color: #000000;
+            border: 3px solid #333333;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        .cs-bolum {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
 </head>
 <body>
 
-  <header>
-    <h1>Oyun Dünyam</h1>
-    <p>Counter-Strike 1.6 İçerikleri ve Tarayıcıda Klasik Oyunlar</p>
-  </header>
+    <h1>ALİ ÇINAR OYUN PLATFORMU</h1>
+    <p>Efsane retro DOS oyunlarını tarayıcıda kurulumsuz oyna veya kendi yaptığım korku oyununu dene!</p>
 
-  <!-- BÖLÜM B: CS 1.6 ALANI -->
-  <div class="bolum">
-    <h2>Counter-Strike 1.6 Bölümü</h2>
-    <p>Efsanevi CS 1.6 için özel haritalar, FPS artıran CFG ayarları ve rehberler burada!</p>
-    <a href="#" class="buton">CS 1.6 Pro CFG İndir</a>
-    <a href="#" class="buton">Dust2 Özel Harita İndir</a>
-  </div>
+    <div class="buton-alani">
+        <button onclick="oyunBaslat('oyun.jsdos')">🔫 DOOM / Wolfenstein 3D</button>
+        <button onclick="oyunBaslat('mario.jsdos')">🍄 Super Mario</button>
+        <button onclick="oyunBaslat('TNFS.jsdos')">🏎️ Need for Speed (1994)</button>
+        <a href="horror/index.html" class="ozel-buton horror-btn">👻 Horror (Ali Çınar Yapımı)</a>
+    </div>
 
-  <!-- BÖLÜM A: TARAYICIDA OYNANAN OYUN ALANI -->
-  <div class="bolum">
-    <h2>Tarayıcıda Direkt Oyna (Klasik 3D Aksiyon)</h2>
-    <p>İndirmeden doğrudan tarayıcı üzerinden klasik aksiyon oyununu oyna:</p>
-    <div id="dos"></div>
-  </div>
+    <div id="dos-ekran"></div>
 
-  <script>
-    Dos(document.getElementById("dos"), {
-      url: "oyun.jsdos"
-    });
-  </script>
+    <div class="cs-bolum">
+        <h2>🎯 Counter-Strike 1.6 Haritaları</h2>
+        <p>Haritaları indirmek veya oynamak için aşağıdaki bağlantıları kullanabilirsin.</p>
+        <div class="buton-alani">
+            <a href="https://gamebanana.com" target="_blank" class="ozel-buton">📦 CS 1.6 Harita Arşivi</a>
+        </div>
+    </div>
+
+    <script>
+        function oyunBaslat(dosyaAdi) {
+            const ekran = document.getElementById("dos-ekran");
+            ekran.innerHTML = "";
+            Dos(ekran, {
+                url: dosyaAdi,
+            });
+        }
+
+        window.onload = function() {
+            oyunBaslat('oyun.jsdos');
+        };
+    </script>
 
 </body>
 </html>
